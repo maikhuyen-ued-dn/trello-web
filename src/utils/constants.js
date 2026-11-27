@@ -2,12 +2,13 @@ let apiRoot = ''
 if (import.meta.env.VITE_API_ROOT) {
   apiRoot = import.meta.env.VITE_API_ROOT
 } else if (process.env.BUILD_MODE === 'dev') {
-  apiRoot = 'http://localhost:1900'
+  apiRoot = 'http://localhost:8017'
 } else if (process.env.BUILD_MODE === 'production') {
-  // Khi chạy trên localhost (kể cả Docker production container), tự động kết nối Backend local port 1900
-  apiRoot = (typeof window !== 'undefined' && window.location.hostname === 'localhost')
-    ? 'http://localhost:1900'
-    : 'https://trello-api-5hh5.onrender.com'
+  // Khi chạy trên localhost (kể cả Docker production container), tự động kết nối Backend local port 8017
+  // apiRoot = (typeof window !== 'undefined' && window.location.hostname === 'localhost')
+  //   ? 'http://localhost:8017'
+  //   : 'https://trello-api-5hh5.onrender.com'
+  apiRoot = 'https://trello-api.wisetech.click'
 }
 
 export const API_ROOT = apiRoot
